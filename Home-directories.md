@@ -1,4 +1,3 @@
-
 ## Default home directory creation process
 
 Normal home directories in rocks work like this:
@@ -32,3 +31,14 @@ Here's an overview of what to do to move a user's home directory:
 * update 411: (cd /var/411; make)
 
 If for some reason it is desirable to have home directories on multiple servers, all that is necessary is to make sure all the nodes in the cluster can mount the directories from the servers (i.e., they are exported correctly), and then edit /etc/auto.home to reflect the real location of each home directory.
+
+## Removing Users
+the command "rocks sync users" will update /etc/auto.home for existing users. When you delete a user, you will need to explicitly remove the user's home area map from auto.home.  One procedure for doing this is
+
+   * `$ USERNAME=<name of user to delete>`
+   * `$ userdel $USERNAME`
+   * `$ sed -i "/^$USERNAME /d" /etc/auto.home`
+   * `$ rocks sync users`
+
+You may have to explicitly unmount the user's home directory before performing the above procedure. If you are unfamiliar with userdel please see its [man page](http://linux.die.net/man/8/userdel) 
+
