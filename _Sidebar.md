@@ -5,9 +5,11 @@
 
 ### Cluster Setup  
 
+- [Home directories](Home directories)
 - [FAQ](faq)
 - [Tips and tricks](tips and tricks)
 - [HOWTOs](howtos)
+
 
 ### Rocks Rolls
 
