@@ -1,6 +1,6 @@
 ### General Information
 
-- [Version history](Version history)
+- [Version history](version history)
 - [Roll compatibility metrics](roll compatibility metrics)
 
 ### Cluster Setup  
