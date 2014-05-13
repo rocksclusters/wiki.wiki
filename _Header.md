@@ -1,3 +1,1 @@
-### ![Rocks logo][rocks-logo]  Rocks cluster wiki
-
-[rocks-logo]: rocks-logo.png "ROCKS logo"
+### [[rocks-logo.png|alt=Rocks logo]]  Rocks cluster wiki
