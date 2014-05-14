@@ -1,4 +1,3 @@
-## Upgrade Kernel in Kernel Roll
 
 If you need to upgrade kernel in kernel roll for any reason (driver problem for example).
 You can build your own Kernel roll with latest kernel update from CentOS/RHEL by follow the following procedure.
