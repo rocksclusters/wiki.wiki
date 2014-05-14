@@ -14,7 +14,7 @@
 ### Rocks Rolls
 
 - [Roll development](roll development)
-- [Update kernel in kernle roll](kernel roll update)
+- [Update kernel in kernel roll](kernel roll update)
 
 ### SGE 
 
