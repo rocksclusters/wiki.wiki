@@ -1,0 +1,239 @@
+== General Information / Documentation ==
+
+[http://gridengine.sunsource.net/ SunSource.net SGE Project Home]
+
+[http://gridengine.sunsource.net/maillist.html SunSource.net SGE Mailing Lists / Discussion Forums]
+
+[http://wikis.sun.com/display/GridEngine/Home Sun Wikis SGE Information Center Home]
+
+[http://gridengine.org/ Gridengine.org]
+
+[http://gridengine.info/ Gridengine.info]
+
+[http://gridscheduler.sourceforge.net/ Gridscheduler.sourceforge.net]
+
+[http://arc.liv.ac.uk/SGE/howto/ Grid Engine HOWTOs]
+
+[http://web.archive.org/web/20090204230741/http://gridengine.sunsource.net/ Archive of defunct Sun gridengine.sunsource.net]
+
+[http://blog.bioteam.net/2009/09/28/sge-training-slides/ Bioteam SGE Administration Training Slides]
+
+[http://blog.bioteam.net/2008/02/06/grid-engine-quick-reference-guide/ Bioteam SGE Quick Reference Guide]
+
+[http://blog.bioteam.net/2011/03/grid-engine-for-users/ Bioteam SGE for Users Slides]
+
+[https://www.nbcr.net/pub/wiki/index.php?title=Sample_SGE_Script Sample SGE Submission Scripts from NBCR]
+
+== Impressing Your Friends With SGE ==
+
+This is a place for tricks that make SGE easier to deal with.  
+
+(Title is a nod to the great old Red Hat Linux documentation page [http://www.redhat.com/docs/manuals/linux/RHL-9-Manual/custom-guide/s1-rpm-impressing.html IYFW RPM].)
+
+== Tight MPICH2 Integration with SGE ==
+
+For generic instructions, see [http://gridengine.sunsource.net/howto/mpich2-integration/mpich2-integration.html Tight MPICH2 Integration in Grid Engine]
+
+For Rocks-specific instructions, see [[Sun GridEngine/Tight MPICH2 Integration with SGE]]
+
+== Tight MPICH Integration with SGE ==
+
+Rocks comes with a default parallel environment for SGE named <tt>mpich</tt> that facilitates tight integration of MPICH1. Unfortunately it's not quite complete. For the <tt>ch_p4</tt> mpich device, the environment variable <tt>MPICH_PROCESS_GROUP</tt> must be set to <tt>no</tt> on both the frontend and compute nodes in order for SGE to maintain itself as process group leader. These are the steps I did to get it to work in Rocks 4.1 (I opted for the 2nd solution described at [http://gridengine.sunsource.net/howto/mpich-integration.html Tight MPICH Integration in Grid Engine]) [[User:Nmichaud@jhu.edu|Nmichaud@jhu.edu]] 14:11, 15 February 2006 (EST)
+
+1. Edit <tt>/opt/gridengine/default/common/sge_request</tt> and add the following line at the end:
+ -v MPICH_PROCESS_GROUP=no
+
+2. For a default Rocks setup, SGE calls <tt>/opt/gridengine/mpi/startmpi</tt> when starting an mpi job. This in turn calls <tt>/opt/gridengine/mpi/rsh</tt>. Both these files must be changed. However, each compute node has its own copy of these files. Instead of editing it on the frontend and copying to all the compute nodes, I found it easier to place my own copy in a subdirectory of <tt>/share/apps</tt> called mpi and then change the mpich parallel environment to call my own copies of <tt>startmpi</tt> and <tt>stopmpi</tt> (and by extension <tt>rsh</tt>). This way my one copy is exported to all the nodes and I don't have to worry about keeping them in sync.
+
+3. Edit <tt>/share/apps/mpi/startmpi</tt>. Change the line:
+ rsh_wrapper=$SGE_ROOT/mpi/rsh
+to:
+ rsh_wrapper=/share/apps/mpi/rsh
+
+4. Edit <tt>/share/apps/mpi/rsh</tt>. Change the following lines:
+<pre>
+echo $SGE_ROOT/bin/$ARC/qrsh -inherit -nostdin $rhost $cmd
+exec $SGE_ROOT/bin/$ARC/qrsh -inherit -nostdin $rhost $cmd
+else
+echo $SGE_ROOT/bin/$ARC/qrsh -inherit $rhost $cmd
+exec $SGE_ROOT/bin/$ARC/qrsh -inherit $rhost $cmd
+</pre>
+to: 
+<pre>
+echo $SGE_ROOT/bin/$ARC/qrsh -V -inherit -nostdin $rhost $cmd
+exec $SGE_ROOT/bin/$ARC/qrsh -V -inherit -nostdin $rhost $cmd
+else
+echo $SGE_ROOT/bin/$ARC/qrsh -V -inherit $rhost $cmd
+exec $SGE_ROOT/bin/$ARC/qrsh -V -inherit $rhost $cmd
+</pre>
+
+5. Finally, run <tt>qconf -mp mpich</tt>. Change it from:
+<pre>
+pe_name          mpich
+slots            9999
+user_lists       NONE
+xuser_lists      NONE
+start_proc_args  /opt/gridengine/mpi/startmpi.sh -catch_rsh $pe_hostfile
+stop_proc_args   /opt/gridengine/mpi/stopmpi.sh
+allocation_rule  $fill_up
+control_slaves   TRUE
+job_is_first_task FALSE
+urgency_slots     min
+</pre>
+to:
+<pre>
+pe_name          mpich
+slots            9999
+user_lists       NONE
+xuser_lists      NONE
+start_proc_args  /share/apps/mpi/startmpi.sh -catch_rsh $pe_hostfile
+stop_proc_args   /share/apps/mpi/stopmpi.sh
+allocation_rule  $fill_up
+control_slaves   TRUE
+job_is_first_task FALSE
+urgency_slots     min
+</pre>
+
+== Submitting Jobs From One Cluster To Another ==
+
+It is currently unknown how to do this in SGE 6.  Use Globus (instructions [[using globus for submitting jobs to other clusters|here]].)
+
+== Integrating non-Rocks SGE Submit, Execution, and Administrative Hosts into Rocks SGE ==
+It can be done fairly easily, and the author is currently running a production cluster with a Rocks SGE queue and non-Rocks SGE queue.
+
+See: http://jordan.spicylogic.com/blog/?p=6
+
+== Prologue/Epilogue ==
+
+This is a place for information about the prologue and epilogue scripts that run before and after a job, respectively.
+
+I have found that SGE is not particularly good at cleaning up after MPI jobs; it does not keep track of which other nodes are being used and killing leftover user processes on those nodes.  If anyone has a good solution for this, I'd love to see it.
+
+(Note: MPI tight integration is suppose to fix this, see for instance [http://gridengine.sunsource.net/howto/mpich2-integration/mpich2-integration.html].)
+
+== Add Frontend as a SGE Execution Host in Rocks ==
+
+To setup the frontend node to also be a SGE execution host which queued jobs can be run on (like the compute nodes), do the following:
+
+=== Quick Setup ===
+
+ # cd /opt/gridengine
+ # ./install_execd    (accept all of the default answers)
+ # qconf -mq all.q    (if needed, adjust the number of slots for [frontend.local=4] and other parameters)
+ # /etc/init.d/sgemaster.frontend stop
+ # /etc/init.d/sgemaster.frontend start
+ # /etc/init.d/sgeexecd.frontend stop
+ # /etc/init.d/sgeexecd.frontend start
+
+=== Detailed Setup ===
+
+1. As root, make sure <code>$SGE_ROOT</code>, etc. are setup correctly on the frontend:
+ # env | grep SGE
+
+It should return back something like:
+ SGE_CELL=default
+ SGE_ARCH=lx26-amd64
+ SGE_EXECD_PORT=537
+ SGE_QMASTER_PORT=536
+ SGE_ROOT=/opt/gridengine
+
+If not, source the file <code>/etc/profile.d/sge-binaries.[c]sh</code> or check if the SGE Roll is properly installed and enabled:
+ # rocks list roll
+ NAME          VERSION ARCH   ENABLED
+ sge:          5.2     x86_64 yes
+
+
+2. Run the <code>install_execd</code> script to setup the frontend as a SGE execution host: 
+ # cd $SGE_ROOT
+ # ./install_execd 
+
+Accept all of the default answers as suggested by the script.
+
+
+* '''NOTE:''' For the following examples below, the text <code><frontend></code> should be substituted with the actual "short hostname" of your frontend (as reported by the command <code>hostname -s</code>).
+
+For example, if running the command <code>hostname</code> on your frontend returns back the "FQDN long hostname" of: 
+ # hostname
+ mycluster.mydomain.org
+
+then <code>hostname -s</code> should return back just:
+ # hostname -s
+ mycluster
+
+
+3. Verify that the number of job slots for the frontend is equal to the number of physical processors/cores on your frontend that you wish to make available for queued jobs by checking the value of the <code>slots</code> parameter of the queue configuration for <code>all.q</code>:
+
+ # qconf -sq all.q | grep slots
+ slots                 1,[compute-0-0.local=4],[<frontend>.local=4]
+
+The <code>[<frontend>.local=4]</code> means that SGE can run up to 4 jobs on the frontend.  Be aware that since the frontend is normally used for other tasks besides running compute jobs, it is recommended that not all the installed physical processors/cores on the frontend be available to be scheduled by SGE to avoid overloading the frontend.
+
+For example, on a 4-core frontend, to configure SGE to use only up to 3 of the 4 cores, you can modify the slots for <code><frontend>.local</code> from 4 to 3 by typing:
+
+ # qconf -mattr queue slots '[<frontend>.local=3]' all.q
+
+If there are additional queues besides the default <code>all.q</code> one, repeat the above for each queue.
+
+Read <code>"man queue_conf"</code> for a list of resource limit parameters such as <code>s_cpu</code>, <code>h_cpu</code>, <code>s_vmem</code>, and <code>h_vmem</code> that can be adjusted to prevent jobs from overloading the frontend.
+
+
+* '''NOTE:''' For Rocks 5.2 or older, the frontend may have been default configured during installation with only 1 job slot (<code>[<frontend>.local=1]</code>) in the default <code>all.q</code> queue, which will only allow up to 1 queued job to run on the frontend.  To check the value of the <code>slots</code> parameter of the queue configuration for <code>all.q</code>, type:
+
+ # qconf -sq all.q | grep slots
+ slots                 1,[compute-0-0.local=4],[<frontend>.local=1] 
+
+If needed, modify the slots for <code><frontend>.local</code> from 1 to 4 (or up to the maximum number of physical processors/cores on your frontend that you wish to use) by typing:
+
+ # qconf -mattr queue slots '[<frontend>.local=4]' all.q
+
+
+* '''NOTE:''' For Rocks 5.3 or older, create the file <code>/opt/gridengine/default/common/host_aliases</code> to contain both the .local hostname and the FQDN long hostname of your frontend:
+
+ # vi $SGE_ROOT/default/common/host_aliases
+
+ <frontend>.local <frontend>.mydomain.org
+
+
+* '''NOTE:''' For Rocks 5.3 or older, edit the file <code>/opt/gridengine/default/common/act_qmaster</code> to contain the .local hostname of your frontend:
+
+ # vi $SGE_ROOT/default/common/act_qmaster
+
+ <frontend>.local
+
+
+* '''NOTE:''' For Rocks 5.3 or older, edit the file <code>/etc/init.d/sgemaster.<frontend></code>:
+
+ # vi /etc/init.d/sgemaster.<frontend>
+
+and comment out the line:
+
+ /bin/hostname --fqdn > $SGE_ROOT/default/common/act_qmaster
+
+by inserting a <code>#</code> character at the beginning, so it becomes:
+
+ #/bin/hostname --fqdn > $SGE_ROOT/default/common/act_qmaster
+
+in order to prevent the file <code>/opt/gridengine/default/common/act_qmaster</code> from getting overwritten with incorrect data every time <code>sgemaster.<frontend></code> is run during bootup.
+
+
+4. Restart both qmaster and execd for SGE on the frontend:
+
+ # /etc/init.d/sgemaster.<frontend> stop
+ # /etc/init.d/sgemaster.<frontend> start
+ # /etc/init.d/sgeexecd.<frontend> stop
+ # /etc/init.d/sgeexecd.<frontend> start
+
+
+And everything will start working. :)
+
+
+References:
+
+https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2009-September/042678.html
+
+http://gridengine.sunsource.net/howto/multi_intrfcs.html
+
+
+ 
+[[category:applications]]
+[[category:SGE]]

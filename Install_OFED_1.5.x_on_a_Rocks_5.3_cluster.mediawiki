@@ -1,0 +1,401 @@
+A basic HOWTO on installing OpenFabrics on a Rocks 5.3 cluster. Developed by Tim Carlson mailto:tim@pnl.gov . If you find errors, or want to improve the page, just let me know!
+
+===Install head node as normal===
+Your list or rolls should look something like this
+<pre>
+# rocks list roll
+NAME                                 VERSION ARCH   ENABLED
+Red_Hat_Enterprise_Linux_Client_5.4: 5.2     x86_64 yes
+base:                                5.3     x86_64 yes
+ganglia:                             5.3     x86_64 yes
+hpc:                                 5.3     x86_64 yes
+kernel:                              5.3     x86_64 yes
+web-server:                          5.3     x86_64 yes
+</pre>
+===Remove existing MPI/OFED like things on the head node===
+This is required because the uninstall script that comes with OFED can be unhappy at times.
+<pre>
+# rpm -e --allmatches libibverbs librdmacm compat-dapl openmpi-libs openmpi \
+rocks-openmpi-1.3.3-1 iscsi-initiator-utils openmpi-devel mpi-tests
+</pre>
+
+===Download and build the OFED 1.5.1===
+This assumes you are just using the GNU compilers. If you root environment has access to the Intel and Portland Group compiler, you should fix up your path so that just the GNU bits get compiled.
+<pre>
+# mkdir /root/ofed
+# cd /root/ofed
+# wget http://www.openfabrics.org/downloads/OFED/ofed-1.5.1/OFED-1.5.1.tgz
+# tar zxf OFED-1.5.1.tgz
+# cd OFED-1.5.1
+# ./install.pl --all --print-available
+# grep -v debuginfo ofed-all.conf > ofed.conf
+# ./install.pl -c ofed.conf --build32
+</pre>
+I am doing this installation on a box that has a Mellanox Infinihost DDR card. At the end of the install process I get this information. If you are building the packages on a head node that does not have an IB card, you won't see any information after the iscsi rpm has been installed.
+<pre>
+...
+Running rpm -iv  /root/ofed/OFED-1.5.1/RPMS/redhat-release-5Client-5.4.0.3/x86_64/iscsi-initiator-utils-2.0-869.2.x86_64.rpm
+Device (15b3:6278):
+        0c:00.0 InfiniBand: Mellanox Technologies MT25208 InfiniHost III Ex (Tavor compatibility mode) (rev a0)
+        Link Width: 8x
+        Link Speed: 2.5Gb/s
+
+
+Installation finished successfully.
+</pre>
+
+===Exclude OFED Packages From Yum===
+On the head node, it's a good idea to edit the yum.conf file to add a list of packages that should be excluded from updates. If this is not done, a 'yum update' of the head node can result in a non working Infiniband interface.
+
+<pre>
+# vi /etc/yum.conf
+</pre>
+<pre>
+[main]
+cachedir=/var/cache/yum
+debuglevel=2
+logfile=/var/log/yum.log
+pkgpolicy=newest
+distroverpkg=redhat-release
+tolerant=1
+exactarch=1
+obsoletes=1
+gpgcheck=1
+plugins=1
+exclude=kernel* wordpress tentakel compat-dapl compat-dapl-devel compat-dapl-devel-static compat-dapl-utils dapl dapl-devel dapl-devel-static dapl-utils ib-bonding ibsim ibutils infiniband-diags infinipath-psm infinipath-psm-devel kernel-ib kernel-ib-devel libcxgb3 libcxgb3-devel libibcm libibcm-devel libibmad libibmad-devel libibmad-static libibumad libibumad-devel libibumad-static libibverbs libibverbs-devel libibverbs-devel-static libibverbs-utils libipathverbs libipathverbs-devel libmlx4 libmlx4-devel libmthca libmthca-devel-static libnes libnes-devel-static librdmacm librdmacm-devel librdmacm-utils libsdp libsdp-devel mpi-selector mpitests_mvapich2_gcc mpitests_mvapich_gcc mpitests_openmpi_gcc mstflint mvapich2_gcc mvapich_gcc ofed-docs ofed-scripts openmpi_gcc opensm opensm-devel opensm-libs opensm-static perftest qperf rds-tools scsi-target-utils sdpnetstat srptools tgt compat-dapl-static dapl-static
+
+[Rocks-5.3]
+name=Rocks 5.3
+baseurl=http://localhost/install/rocks-dist/x86_64
+priority=1
+</pre>
+
+===Make the RPMs available to the compute nodes===
+All of the RPMs are now in the directory
+/root/ofed/OFED-1.5.1/RPMS/redhat-release-5Client-5.4.0.3/x86_64 
+If you are running Centos instead of RHEL, you'll have to change the above to better suit your environment. The RPMs need to be copied to /export/rocks/install/contrib/5.3/x86_64/RPMS/
+<pre>
+# cd /root/ofed/OFED-1.5.1/RPMS/redhat-release-5Client-5.4.0.3/x86_64
+# cp * /export/rocks/install/contrib/5.3/x86_64/RPMS/
+</pre>
+Create and extend-compute.xml file that lists all of these RPMs
+<pre>
+# cd /export/rocks/install/site-profiles/5.3/nodes/
+# cp skeleton.xml extend-compute.xml
+# vi extend-compute.xml
+</pre>
+Before the <post> section, you will want to add the following packages.
+<pre>
+<package>kernel-ib</package>
+<package>kernel-ib-devel</package>
+<package>ib-bonding</package>
+<package>ofed-scripts</package>
+<package>libibverbs</package>
+<package>libibverbs-devel</package>
+<package>libibverbs-devel-static</package>
+<package>libibverbs-utils</package>
+<package>libmthca</package>
+<package>libmthca-devel-static</package>
+<package>libmlx4</package>
+<package>libmlx4-devel</package>
+<package>libcxgb3</package>
+<package>libcxgb3-devel</package>
+<package>libnes</package>
+<package>libnes-devel-static</package>
+<package>libipathverbs</package>
+<package>libibcm</package>
+<package>libibcm-devel</package>
+<package>libibumad</package>
+<package>libibumad-devel</package>
+<package>libibumad-static</package>
+<package>libibmad</package>
+<package>libibmad-devel</package>
+<package>libibmad-static</package>
+<package>ibsim</package>
+<package>librdmacm</package>
+<package>librdmacm-utils</package>
+<package>librdmacm-devel</package>
+<package>libsdp</package>
+<package>libsdp-devel</package>
+<package>opensm-libs</package>
+<package>opensm</package>
+<package>opensm-devel</package>
+<package>opensm-static</package>
+<package>compat-dapl</package>
+<package>compat-dapl-devel</package>
+<package>dapl</package>
+<package>dapl-devel</package>
+<package>dapl-devel-static</package>
+<package>dapl-utils</package>
+<package>perftest</package>
+<package>mstflint</package>
+<package>sdpnetstat</package>
+<package>srptools</package>
+<package>rds-tools</package>
+<package>ibutils</package>
+<package>infiniband-diags</package>
+<package>qperf</package>
+<package>ofed-docs</package>
+<package>tgt</package>
+<package>mpi-selector</package>
+<package>mvapich_gcc</package>
+<package>mvapich2_gcc</package>
+<package>openmpi_gcc</package>
+<package>mpitests_mvapich_gcc</package>
+<package>mpitests_mvapich2_gcc</package>
+<package>mpitests_openmpi_gcc</package>
+<package>open-iscsi</package>
+</pre>
+
+Once you have saved extend-compute.xml, you should check to make sure there are no XML errors by running this command
+
+<pre>
+# xmllint -noout extend-compute.xml
+</pre>
+
+===Rebuild the distribution===
+<pre>
+# cd /export/rocks/install
+# rocks create distro
+</pre>
+
+===Reinstall the nodes===
+This assumes you have already installed your nodes. If you have not yet installed your compute nodes you can skip this step and just start adding your compute nodes with insert-ethers
+<pre>
+# rocks set host boot compute action=install
+# rocks run host compute reboot
+</pre>
+
+===Check to see that you have basic connectivity===
+Go to one of your compute nodes and see if basic IB connectivity is working. Here is the output from my 8 node cluster
+<pre>
+# ssh compute-0-0
+# ibhosts
+Ca      : 0x0005ad0000047000 ports 2 "MT25208 InfiniHostEx Mellanox Technologies"
+Ca      : 0x0005ad00000552a0 ports 2 "compute-0-1 HCA-1"
+Ca      : 0x0005ad0000055268 ports 2 "compute-0-5 HCA-1"
+Ca      : 0x0005ad0000055288 ports 2 "compute-0-7 HCA-1"
+Ca      : 0x0005ad00000552ac ports 2 "compute-0-6 HCA-1"
+Ca      : 0x0005ad00000552a4 ports 2 "compute-0-3 HCA-1"
+Ca      : 0x0005ad0000055298 ports 2 "compute-0-2 HCA-1"
+Ca      : 0x0005ad00000552bc ports 2 "compute-0-4 HCA-1"
+Ca      : 0x0005ad000005529c ports 2 "compute-0-0 HCA-1"
+</pre>
+If this case, my IB switch has a subnet manager (opensm) running. If your switch does not have subnet manager software, you will want to pick one of the nodes to run the subnet manager. Without a subnet manager of some type your IB fabric will not work. Ideally, you would use the head node for the subnet manger.
+<pre>
+# chkconfig opensmd on
+# service opensmd start
+Starting IB Subnet Manager.                                [  OK  ]
+</pre>
+===Test things out with mvapich===
+As a regular user, let's see if we can really run an MPI program. I am going to run this test outside of any queue system. First we'll create a hostfile for mpirun to use. I'll put all of my compute nodes in this file so it looks like this
+<pre>
+$ cat hostfile
+compute-0-0
+compute-0-1
+compute-0-2
+compute-0-3
+compute-0-4
+compute-0-5
+compute-0-6
+compute-0-7
+</pre>
+The mvapich that is supplied with OFED-1.5 includes some test you can run. Let's run those:
+<pre>
+$ /usr/mpi/gcc/mvapich-1.2.0/bin/mpirun -np 8 -hostfile hostfile /usr/mpi/gcc/mvapich-1.2.0/tests/osu_benchmarks-3.1.1/osu_alltoall
+libibverbs: Warning: RLIMIT_MEMLOCK is 32768 bytes.
+    This will severely limit memory registrations.
+</pre>
+Oops.. that doesn't look good! What you have run into here is the fact that the default settings for users is to have a very limited amount of memory that can be locked. To fix this we need to do 2 things. Edit/add the file /etc/sysconfig/sshd on the head node and add these lines somewhere near the top of the file.
+<pre>
+# Fix for RLIMIT_MEMLOCK problem
+ulimit -l unlimited
+</pre>
+You then have to restart the sshd process and log back into your head node. You also need to push this to all the compute nodes. In the <post> section of extend-compute.xml you could do it like this.
+<pre>
+<file name="/etc/sysconfig/sshd" mode="append">
+# Fix for RLIMIT_MEMLOCK problem
+ulimit -l unlimited
+</file>
+</pre>
+Add the above lines and recreate the distro and reinstall the nodes
+<pre>
+# cd /export/rocks/install
+# rocks create distro
+# rocks set host boot compute action=install
+# rocks run host compute reboot
+</pre>
+After the nodes come up, let's try that run again!
+<pre>
+$ /usr/mpi/gcc/mvapich-1.2.0/bin/mpirun -np 8 -hostfile hostfile /usr/mpi/gcc/mvapich-1.2.0/tests/osu_benchmarks-3.1.1/osu_alltoall
+# OSU MPI All-to-All Personalized Exchange Latency Test v3.1.1
+# Size            Latency (us)
+1                        22.63
+2                        22.52
+4                        22.89
+8                        23.16
+16                       23.54
+32                       26.34
+64                       27.65
+128                      31.07
+256                      35.51
+512                      41.28
+1024                     56.06
+2048                     89.68
+4096                    220.10
+8192                    341.34
+16384                   430.56
+32768                   656.67
+65536                  1106.93
+131072                 2023.19
+262144                 3863.54
+524288                 7483.98
+1048576               14571.77
+</pre>
+Those latency numbers are ok. You are doing an All-to-All test. This isn't a single node to a single node. Let's try the those single node tests. Same hostfile, but this time we'll just run on two of the nodes
+<pre>
+$ /usr/mpi/gcc/mvapich-1.2.0/bin/mpirun -np 2 -hostfile hostfile /usr/mpi/gcc/mvapich-1.2.0/tests/osu_benchmarks-3.1.1/osu_bw
+# OSU MPI Bandwidth Test v3.1.1
+# Size        Bandwidth (MB/s)
+1                         2.33
+2                         4.66
+4                         9.63
+8                        18.44
+16                       35.53
+32                       66.93
+64                      126.42
+128                     233.19
+256                     368.43
+512                     507.09
+1024                    632.22
+2048                    749.37
+4096                    820.82
+8192                    874.60
+16384                   833.79
+32768                   895.17
+65536                   928.47
+131072                  946.37
+262144                  954.75
+524288                  959.31
+1048576                 961.69
+2097152                 962.69
+4194304                 963.26
+[tim@underlord ~]$ /usr/mpi/gcc/mvapich-1.2.0/bin/mpirun -np 2 -hostfile hostfile /usr/mpi/gcc/mvapich-1.2.0/tests/osu_benchmarks-3.1.1/osu_latency
+# OSU MPI Latency Test v3.1.1
+# Size            Latency (us)
+0                         3.59
+1                         3.62
+2                         3.66
+4                         3.62
+8                         3.64
+16                        3.65
+32                        3.80
+64                        3.90
+128                       4.87
+256                       5.31
+512                       6.15
+1024                      7.51
+2048                      8.95
+4096                     12.17
+8192                     19.10
+16384                    36.82
+32768                    54.30
+65536                    87.86
+131072                  156.34
+262144                  292.11
+524288                  564.71
+1048576                1108.91
+2097152                2198.01
+4194304                4372.93
+</pre>
+Those are the numbers you can expect for DDR Infinihost III cards.
+
+===Do I need to setup an IP interface for the Infiniband===
+The short answer is "no". None of the standard MPI versions that you would use on and Infiniband network (mvapich, mvapich2, openmpi) require the Infiniband interface to be running IP. 
+
+===I don't have to setup and IP interface, but how can I do this if I want to?===
+
+You first need to create the Infiniband network in Rocks. In this example I've called the network "ibnet"
+<pre>
+rocks add network ibnet subnet=192.168.2.0 netmask 255.255.255.0
+</pre>
+
+These next steps adds the new interface and connects it to the ibnet network. 
+<pre>
+rocks add host interface compute-RACK-RANK ib0
+rocks set host interface ip compute-RACK-RANK ib0 192.168.2.X
+rocks set host interface name compute-RACK-RANK ib0 icompute-rack-rank
+rocks set host interface module compute-RACK-RANK ib0 ib_ipoib
+rocks set host interface subnet icompute-RACK-RANK ib0 ibnet
+</pre>
+
+There is also a more crude way of doing it, with some sed magic in extend-compute.xml. The line below assumes that I have configured the cluster to have a private IP network of 192.168.1.0/255.255.255.0 and that I will be using 192.168.2.0/255.255.255.0 for the IPoIB network. Stick this in the <post> section.
+
+<pre>
+cat /etc/sysconfig/network-scripts/ifcfg-eth0 | grep -v HWADDR | grep -v MTU | sed -e s/168.1/168.2/ | sed -e s/eth0/ib0/ > /etc/sysconfig/network-scripts/ifcfg-ib0
+</pre>
+
+===I've got IPoIB configured now, what good does this do me?===
+
+You could serve data from the head node via NFS. Let' say you have a large partition called /data and the underlying file system can give you better than 100MB/s performance. A gigabit network is going to become a bottleneck, so let's share this partition out with IPoIB. Assuming you have configured your network interface on the head node using the above sed command, you have three more steps.
+* Add the filesystem to /etc/exports with the line 
+<pre>/data 192.168.2.0/255.255.255.0(rw,async)</pre>
+* Add the IPoIB interface to /etc/sysconfig/iptables. After the line 
+<pre>-A INPUT -i eth0 -j ACCEPT</pre>
+add the line
+<pre>-A INPUT -i ib0 -j ACCEPT</pre>
+and restart iptables
+<pre># /sbin/service iptables restart </pre>
+* I'm lazy and add an entry like this to /etc/auto.home
+<pre> data 192.168.2.1:/data</pre>
+and push it out to the nodes with 
+<pre> # rocks sync users </pre>
+
+===How do I upgrade to the RHEL 5.5 2.6.18_194 kernel and not break my OFED installation?===
+
+If you are using Qlogic cards this will be a problem because there is a broken header issue with the RHEL 2.6.18_194 kernel and the OFED 1.5.1 distribution. If you don't have Qlogic cards then you can upgrade the kernel using the following procedure.
+
+* Download the packages into the contrib directory the head node, update the head node, and reboot
+<pre>
+# yum update --downloadonly --downloaddir=/export/rocks/install/contrib/5.3/x86_64/RPMS kernel kernel-devel kernel-headers
+# yum update kernel kernel-devel kernel-headers
+# reboot
+</pre>
+* Remove the  previous kernel-ib kernel-ib-devel and ib-bonding RPMs
+<pre>
+# rpm -e kernel-ib-devel-1.5.1-2.6.18_164.el5 kernel-ib-1.5.1-2.6.18_164.el5 \
+ib-bonding-0.9.0-2.6.18_164.el5
+</pre>
+* Rebuild the source RPMs against the new kernel
+<pre>
+# rpmbuild --rebuild  --define '_topdir /var/tmp//OFED_topdir' \
+--define 'configure_options   --with-core-mod --with-user_mad-mod --with-user_access-mod --with-addr_trans-mod --with-mthca-mod --with-mlx4-mod --with-mlx4_en-mod --with-cxgb3-mod --with-nes-mod --with-ipoib-mod --with-sdp-mod --with-srp-mod --with-rds-mod' \
+--define 'build_kernel_ib 1' \
+--define 'build_kernel_ib_devel 1' --define 'KVERSION 2.6.18-194.el5' \
+--define 'K_SRC /lib/modules/2.6.18-194.el5/build' \
+--define 'network_dir /etc/sysconfig/network-scripts' \
+--define '_prefix /usr' --define '__arch_install_post %{nil}' \
+/root/ofed/OFED-1.5.1/SRPMS/ofa_kernel-1.5.1-OFED.1.5.1..src.rpm
+
+# rpmbuild --rebuild  --define '_topdir /var/tmp//OFED_topdir' \
+--define 'KVERSION 2.6.18-194.el5' --define '_release 2.6.18_194.el5' \
+--define 'force_all_os 0' --define '_prefix /usr' --define '__arch_install_post %{nil}' \
+/root/ofed/OFED-1.5.1/SRPMS/ib-bonding-0.9.0-42.src.rpm
+</pre>
+* Install the RPMs you just built and reboot
+<pre>
+# cd /var/tmp/OFED_topdir/RPMS/x86_64
+# rpm -ivh ib-bonding-0.9.0-2.6.18_194.el5.x86_64.rpm \
+kernel-ib-1.5.1-2.6.18_194.el5.x86_64.rpm \
+kernel-ib-devel-1.5.1-2.6.18_194.el5.x86_64.rpm
+# reboot
+</pre>
+* Copy the new RPMs to the contrib directory, rebuild the distro, and reinstall the nodes
+<pre>
+# cd /var/tmp/OFED_topdir/RPMS/x86_64
+# cp * /export/rocks/install/contrib/5.3/x86_64/RPMS
+# cd /export/rocks/install
+# rocks create distro
+# rocks set host boot compute action=install
+# rocks run host compute command=reboot
+</pre>

@@ -1,0 +1,27 @@
+[[this page was moved to new wiki]]  
+
+If you need to upgrade kernel in kernel roll for any reason (driver problem for example). You can build your own Kernel roll with latest kernel update from CentOS/RHEL by follow the following procedure.
+
+* put the desired kernel RPMs in
+  /export/rocks/install/contrib/5.1/<arch>/RPMS/
+* Rebuild distribution
+  # cd /export/rocks/install &amp;&amp; rocks create distro
+* check out the rocks source code by following the instruction [http://www.rocksclusters.org/roll-documentation/base/5.1/source-access.html here]
+* Put also all the same kernel RPMs to <checked-out-rocks-code>/src/roll/kernel/RPMS/<arch>. If the RPMS/<arch> is not exist, create one. And don't forget to replace <arch> with your system architecture! (i386, x86_64, etc...)
+* Now rebuild the kernel roll
+  # cd rocks/src/roll/kernel
+  # make roll
+* Once the roll is built successfully, a file named kernel-*.iso should exist in rocks/src/roll/kernel. Try mounting it somewhere, may be /mnt/cdrom
+  # mount -o loop kernel*.iso /mnt/cdrom
+* Check the built vmlinuz file if this is the newer version already. vmlinuz is the linux kernel itself that will be used during the installation
+  # strings /mnt/cdrom/isolinux/vmlinuz | grep "2.6"
+* Among the early line of output, you should see the kernel version there. See if it match your desired version.
+* Next, check if the kernel RPM is updated. This can be done by
+  # find /mnt/cdrom -name "kernel*.rpm"
+* Unmount the cd image when finished
+  # umount /mnt/cdrom
+
+Links: [http://marc.info/?l=npaci-rocks-discussion&amp;m=124162748314637&amp;w=2 GB's answer at ROCKS mailing list archive]
+
+[[category:HOWTOs]]
+[[category:Rocks 5.1]]
