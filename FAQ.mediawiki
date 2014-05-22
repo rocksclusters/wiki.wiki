@@ -350,7 +350,7 @@ followed by
  cd /home/install; rocks-dist dist 
  
 You will create a new distribution that has all packages, but only those packages called out in a node's kickstart file will actually be installed. If you don't modify the set of packages for a node, no new ones will be installed. You can see what will be installed by doing a 
- dbreport kickstart <nodename>
+ dbreport kickstart &lt;nodename>
 and then inspecting the packages section. 
  
 *Think of the distribution of all the packages that _could be_ installed.
