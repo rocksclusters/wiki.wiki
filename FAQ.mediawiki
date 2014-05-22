@@ -342,8 +342,11 @@ A: Based on a post from Phil. P.
 
 The OS rolls contain packages which may or may not be installed on any particular appliance.
 When you do a 
+
  rocks-dist copyroll
+
 followed by
+
  cd /home/install; rocks-dist dist 
  
 You will create a new distribution that has all packages, but only those packages called out in a node's kickstart file will actually be installed. If you don't modify the set of packages for a node, no new ones will be installed. You can see what will be installed by doing a 
