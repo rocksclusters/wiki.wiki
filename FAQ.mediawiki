@@ -8,14 +8,12 @@ To search the mailing list, try this [http://www.rocksclusters.org/wordpress/?pa
 You can use [http://infrarecorder.sourceforge.net/ InfraRecorder] (open source) or [http://www.vso-software.fr/products/copytodvd/copytodvd.php CopyToDVD] from VSO Software.
 [https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2006-March/017419.html] Sometimes you must burn the CD or DVD at 4x or 8x speed. [https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2003-September/003087.html]
 
-===Q: Which linux distributions are compatible with Rocks 4.1?===
-A: RPMS from CentOS 4.2 are compatible.  Here is a mirror with RPMS for various architectures: [http://mirror.stanford.edu/yum/pub/centos/4.2/os/i386/CentOS/RPMS/ i386], [http://mirror.stanford.edu/yum/pub/centos/4.2/os/ia64/CentOS/RPMS/ ia64], [http://mirror.stanford.edu/yum/pub/centos/4.2/os/x86_64/CentOS/RPMS/ x86_64]
+===Q: Which linux distributions are compatible with Rocks 6.1.1?===
+A: RPMS from CentOS 6.5 are compatible.  Here is a mirror with RPMS for various architectures:  [http://mirror.stanford.edu/pub/mirrors/centos/6.5/os/x86_64/]
 
 ===Q: How do I work around frontend installation problems?===
-A: A common workaround for problems with the frontend installer is to type <code>frontend mem=1024M</code> at the boot prompt. This helps the frontend installer work correctly on frontends that have several gigabytes of RAM. Another common source of problems is a corrupted CD or DVD, so be sure to verify the checksums and burn at a slow speed.
-
-===Q:  Why don't PXE installs work with Rocks 4.1 for x86_64 using the RHEL 4 U2 discs as the base OS?===
-A: You are missing the pxelinux.0 file from the /tftpboot/pxelinux directory. Install the i386 version of the system-config-netboot RPM. This will give you a  /tftpboot/linux-install/pxelinux.0 file which you then need to move to /tftpboot/pxelinux/pxelinux.0  You will now be able to add your compute nodes via PXE boot
+A: A common workaround for problems with the frontend installer is to type <code>frontend mem=1024M</code> at the boot prompt. This helps the frontend installer work correctly on frontends that have several gigabytes of RAM. Another common source of problems is a corrupted CD or DVD, so be sure to verify the checksums and burn at a slow speed.  You may also want to specify networking parameters as
+<code>build ip=<ip addr> netmask=<netmask> gw=<gateway> dns=8.8.8.8  ks-device=<mac of public></code>
 
 ===Q: Why isn't <code>insert-ethers</code> working?===
 A:  The <code>insert-ethers</code> program parses the /var/log/messages and /var/log/httpd/ssl_access_log files.  Specifically, it looks for DHCPDISCOVER entries in the former.  If <code>insert-ethers</code> is started after the compute node sends DHCP requests, it is possible that it will miss the DHCPDISCOVER entries, since syslog will report "last message repeated N times" instead.  If you see this message, try bouncing syslogd:
@@ -24,13 +22,9 @@ A:  The <code>insert-ethers</code> program parses the /var/log/messages and /var
 ==Configuration==
 ===Q: Is there a guide for configuring extend-compute.xml file to customize the compute nodes?===
 A: Depending on your version of Rocks: 
-* [http://www.rocksclusters.org/roll-documentation/base/5.0/customization-adding-packages.html Rocks 5.0]
-* [http://www.rocksclusters.org/rocks-documentation/reference-guide/4.3/kickstart-xml.html Rocks 4.3]
-* [http://www.rocksclusters.org/rocks-documentation/reference-guide/4.2/kickstart-xml.html Rocks 4.2]
-* [http://www.rocksclusters.org/rocks-documentation/reference-guide/4.1/kickstart-xml.html Rocks 4.1]
-* [http://www.rocksclusters.org/ftp-site/pub/rocks/rocks-3.3.0/rocks-dist/enterprise/3/en/os/i386/site/RPMS/doc-usersguide-3.3.0-1.noarch.rpm  Rocks 3.3.0] (link to RPM of documentation).  
-
-References for Rocks 4.0 aren't easily available online, although they are included with the distribution itself.
+* [http://www.rocksclusters.org/roll-documentation/base/5.4.3/customization-adding-packages.html Rocks 5.4.3]
+* [http://central6.rocksclusters.org/roll-documentation/base/6.1.1/ Rocks 6.1.1]
+ 
 
 '''If-then Statements'''
 
