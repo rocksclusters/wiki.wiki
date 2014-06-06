@@ -8,7 +8,10 @@
 - [Home directories](Home directories)
 - [FAQ](faq)
 - [Tips and tricks](tips and tricks)
-- [HOWTOs](howtos)
+
+### HOWTOs
+
+- [Cluster Design Consideration](cluster design consideration)
 
 
 ### Rocks Rolls
