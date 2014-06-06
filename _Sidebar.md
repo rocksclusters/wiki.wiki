@@ -16,6 +16,7 @@
 - [Install RHEL6 kernel for AMD Inerlagos](install RHEL6 interlagos support)
 - [Rocks in VMware Fusion](rocks virtualbox)
 - [Rocks in VirtualBox](rocks vmware fusion)
+- [Configuring Windows AD authentication](config windows AD authentication)
 
 ### Rocks Rolls
 
@@ -27,3 +28,6 @@
 - [Sun Gridengine](sun gridengine)
 - [Sun Gridengine Problems](sun gridengine problems)
 
+### Benchmarks 
+
+- [HPC Challenge](benchmark-hpc-challenge)
