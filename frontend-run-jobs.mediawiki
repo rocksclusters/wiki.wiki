@@ -2,7 +2,7 @@ Sometimes you have a situation where you want your frontend to act like a comput
 
 '''1. Add your frontend to SGE'''
 
-See [[Sun_GridEngine#Add_Frontend_as_a_SGE_Execution_Host_in_Rocks]]
+See [[sun-gridengine#Add_Frontend_as_a_SGE_Execution_Host_in_Rocks]]
 
 '''2. Add your frontend to Torque/Maui (PBS)'''
 

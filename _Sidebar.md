@@ -12,7 +12,10 @@
 ### HOWTOs
 
 - [Cluster Design Consideration](cluster design consideration)
-
+- [Install OFED](install OFED 1.5.x)
+- [Install RHEL6 kernel for AMD Inerlagos](install RHEL6 interlagos support)
+- [Rocks in VMware Fusion](rocks virtualbox)
+- [Rocks in VirtualBox](rocks vmware fusion)
 
 ### Rocks Rolls
 
@@ -21,7 +24,6 @@
 
 ### SGE 
 
-- [Gridengine.org](http://gridengine.org/blog/)
-- [Gridengine.info](http://www.gridengine.info)
-- [Open Grid Scheduler](http://gridscheduler.sourceforge.net)
+- [Sun Gridengine](sun gridengine)
+- [Sun Gridengine Problems](sun gridengine problems)
 
