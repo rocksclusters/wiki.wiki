@@ -1,6 +1,6 @@
 ### Quick Links
 
-- [Wiki Home](Home)
+- [Wiki Top Home Page](Home)
 - [Search mailing list](http://marc.info/?l=npaci-rocks-discussion)
 
 ### General Information
