@@ -297,9 +297,7 @@ concerned, but it might not work with the torrent framework.
 Useful Tidbit 4. Make a new roll with the new rpms.
 
 One can wrap those additional RPMS into a Roll for the Rocks
-Reinstall, as described in this Wiki, including the following section called "After installing the frontend, how do I add additional packages or RPM's manually?" and the entry on upgrading a kernel:
-
-[[roll-kernel-upgrade]]
+Reinstall, as described in this Wiki, including the following section called "After installing the frontend, how do I add additional packages or RPM's manually?" and the entry [[roll-kernel-upgrade | Upgrade kernel in kernel roll]]
  
 In that writeup, the focus is on the kernel rpm, but there is no
 reason the same idea cannot be used for other rpms as well.  There are
