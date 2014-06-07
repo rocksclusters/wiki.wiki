@@ -1,5 +1,6 @@
 ### Quick Links
 
+- [Rocks Cluster Toolkit](http://www.rocksclusters.org/)
 - [Wiki Home Page](Home)
 - [Search mailing list](http://marc.info/?l=npaci-rocks-discussion)
 
