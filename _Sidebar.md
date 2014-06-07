@@ -31,3 +31,10 @@
 ### Benchmarks 
 
 - [HPC Challenge](benchmark-hpc-challenge)
+- [ASCI Purple](benchmark-asci)
+- [Bonnie](benchmark-bonnie)
+- [Bounce](benchmark-bounce)
+- [Intel MPI](benchmark-intel-mpi)
+- [HPC 1.4](http://sgowtham.com/journal/2012/02/28/hpcc-1-4-1-benchmark-with-gcc-4-1-2-on-rocks-5-4-2/) 
+- [HPL 2.0](http://sgowtham.net/blog/2012/02/27/hpl-2-0-benchmark-with-gcc-4-1-2-on-rocks-5-4-2/)
+
