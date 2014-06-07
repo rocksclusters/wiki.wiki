@@ -1,15 +1,19 @@
-These questions and answers have been culled from some the Rocks [https://lists.sdsc.edu/mailman/listinfo.cgi/npaci-rocks-discussion mailing list]. If you see a useful answer there or anywhere else, please add it here.
+These questions and answers have been culled from some of the Rocks [https://lists.sdsc.edu/mailman/listinfo.cgi/npaci-rocks-discussion mailing list].
+If you see a useful answer there or anywhere else, please add it here.
 
 To search the mailing list, try this [http://www.rocksclusters.org/wordpress/?page_id=6 link]
 
 ===Installation===
 
 ====Q: How do I burn a CD or DVD with an ISO image on Windows?====
-You can use [http://infrarecorder.sourceforge.net/ InfraRecorder] (open source) or [http://www.vso-software.fr/products/copytodvd/copytodvd.php CopyToDVD] from VSO Software.
-[https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2006-March/017419.html] Sometimes you must burn the CD or DVD at 4x or 8x speed. [https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2003-September/003087.html]
+* You can use [http://infrarecorder.sourceforge.net/ InfraRecorder] (open source) 
+or [http://www.vso-software.fr/products/copytodvd/copytodvd.php CopyToDVD] from VSO Software.  
+[https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2006-March/017419.html] 
+* Sometimes you must burn the CD or DVD at 4x or 8x speed. [https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2003-September/003087.html]
 
 ====Q: Which linux distributions are compatible with Rocks 6.1.1?====
-A: RPMS from CentOS 6.5 are compatible.  Here is a mirror with RPMS for various architectures:  [http://mirror.stanford.edu/pub/mirrors/centos/6.5/os/x86_64/]
+A: RPMS from CentOS 6.5 are compatible.  Here is a mirror with RPMS for various architectures:  
+[http://mirror.stanford.edu/pub/mirrors/centos/6.5/os/x86_64/]
 
 ====Q: How do I work around frontend installation problems?====
 A: A common workaround for problems with the frontend installer is to type <code>frontend mem=1024M</code> at the boot prompt. This helps the frontend installer work correctly on frontends that have several gigabytes of RAM. Another common source of problems is a corrupted CD or DVD, so be sure to verify the checksums and burn at a slow speed.  You may also want to specify networking parameters as
@@ -20,11 +24,11 @@ A:  The <code>insert-ethers</code> program parses the /var/log/messages and /var
 <pre>service syslog restart</pre>
 
 ===Configuration===
+
 ====Q: Is there a guide for configuring extend-compute.xml file to customize the compute nodes?====
 A: Depending on your version of Rocks: 
 * [http://www.rocksclusters.org/roll-documentation/base/5.4.3/customization-adding-packages.html Rocks 5.4.3]
 * [http://central6.rocksclusters.org/roll-documentation/base/6.1.1/ Rocks 6.1.1]
- 
 
 '''If-then Statements'''
 
@@ -125,32 +129,41 @@ then, as a normal user try:
 ====Q: Do you have tips for interacting with the RPM framework?====
 A. Yes!
 
- rpm -qa   ## lists all currently installed packages
- rpm -qa  |grep whatever ## checks to see if "whatever" is installed.
- rpm -V    ## lists differences between rpm's database and current files
- rpm -qil packagename ## accesses the rpm database to find about "packagename".
-           ### package name does not need to include version number, just something like "gcc" or "firefox"
- rpm --rebuilddb ## rebuilds the rpm database. 
+ '''rpm -qa'''   ## lists all currently installed packages
+ '''rpm -qa | grep whatever''' ## checks to see if "whatever" is installed.
+ '''rpm -V'''    ## lists differences between rpm's database and current files
+ '''rpm -qil packagename''' ## find in rpm database about "packagename".
+           ## package name without version number, something like "gcc" or "firefox"
+ '''rpm --rebuilddb''' ## rebuilds the rpm database. 
 
 Suppose you have downloaded an RPM called "packagename.x86_64.rpm". 
 
  rpm -qilp packagename.x86_64.rpm ## give info "i" and file list "l" on a given rpm package
- rpm -Uvh packagename.x86_64.rpm ## will install the package in upgrade mode, replacing older version
+ rpm -Uvh packagename.x86_64.rpm ## install the package in upgrade mode, replaces older version
  rpm -ivh packagename.x86_64.rpm ## 
 
-Yum is a convenience program that is capable of scanning remote repositories and downloading or installing rpm packages.  The repositories are added as files in /etc/yum.repos.d and all repositories should provide a PGP security key.  yumex is a graphical interface to yum. One should be cautious about adding repositories to the yum framework because they might introduce inconsistencies.
+Yum is a convenience program that is capable of scanning remote repositories and downloading 
+or installing rpm packages.  The repositories are added as files in /etc/yum.repos.d and 
+all repositories should provide a PGP security key.  yumex is a graphical interface to yum. 
+One should be cautious about adding repositories to the yum framework because they might 
+introduce inconsistencies.
 
-When yum runs, it downloads packages into a directory structure under /var/cache/yum. If the administrator adds the option
+When yum runs, it downloads packages into a directory structure under /var/cache/yum. 
+If the administrator adds the option
 
  keepcache=1
 
-in /etc/yum.conf, then all downloaded rpms will be saved.  This can be useful for record keeping or testing of packages.
+in /etc/yum.conf, then all downloaded rpms will be saved.  
+This can be useful for record keeping or testing of packages.
 
 Paul Johnson <pauljohn@ku.edu> 2010-01-03
 
 ====Q: How can I install new/updated RPM packages in all nodes?====
 
-I will keep accumulating information and add it here when its ready.  I've run this by the Rocks email list for suggestions once.  The only weakness that I cannot fix is that my comments are confined to my experience with Rocks 5.2 and 5.3, and so I do not address the needs of people who are running previous or future versions.
+I will keep accumulating information and add it here when its ready.  I've run this 
+by the Rocks email list for suggestions once.  The only weakness that I cannot fix is 
+that my comments are confined to my experience with Rocks 5.2 and 5.3, and so I do not 
+address the needs of people who are running previous or future versions.
 
 The first step is to check to see if the program is packaged in an rpm
 that is already available in your Rocks install collection.
@@ -179,7 +192,7 @@ to check on that. For example, to search for a package "gcc-objc", run
 
 There are also "info" and "search" options for yum.
 
-Case 1.  The rpm file is already available.
+'''Case 1.'''  The rpm file is already available.
 
 If the rpm is available, a quick step to install it is to run "yum
 install gcc-objc" on all nodes. That would be tedious. To hit them
@@ -199,7 +212,7 @@ file and then run:
  cd /export/rocks/install
  rocks create distro
 
-Case 2. The rpm file is not available in the cluster.
+'''Case 2.''' The rpm file is not available in the cluster.
 
 Following the instructions in "Adding Packages to Compute Nodes,"
 place a copy of the RPM file in this folder
@@ -216,7 +229,7 @@ run "yum install XYZ" on all systems.  Since those package names were
 added to extend-compute.xml, they will be reinstalled when the compute
 nodes are reinstalled.
 
-Case 3. An old version of the package is available in the Rocks
+'''Case 3.''' An old version of the package is available in the Rocks
 framework and installed in the nodes, but you want to use a newer one.
 
 If you have a new version of the rpm available, the first thing is to
@@ -229,7 +242,7 @@ command triggers a series of actions, one of which is to update the
 yum repository update, and the new version of the package will be
 available for yum updates.
 
-Useful Tidbit 1.
+'''Useful Tidbit 1'''
 
 I tested this yesterday and I believe it is correct.  I believe it is
 tedious to edit extend-compute.xml over and over again to list every
@@ -250,7 +263,9 @@ package is required.
 
 If you have never built an RPM, perhaps this is hard to imagine.  But
 if you spend just a little while studying the rpm build process, you
-will see it is very easy to create a meta package. Here is a succinct example of a spec file that will create a meta package, the only purpose of which is to require other packages.
+will see it is very easy to create a meta package. Here is a succinct 
+example of a spec file that will create a meta package, the only purpose of 
+which is to require other packages.
 
  Summary: My Meta Package includes Lots
  Name: mymeta
@@ -271,10 +286,13 @@ will see it is very easy to create a meta package. Here is a succinct example of
  * Tue Jan 03 2010 Paul Johnson <pauljohn32@gmail.com> - 1.0
  - Initial version
 
-Supposing you have the rpmbuild package installed and you have created the hierarchy of directories required for making RPMS, place that in the SPEC directory under the name "mymeta.spec" and run "rpm -ba mymeta.spec", it should create the rpm in RPMS/noarch.
+Supposing you have the rpmbuild package installed and you have created the 
+hierarchy of directories required for making RPMS, place that in the SPEC 
+directory under the name "mymeta.spec" and run "rpm -ba mymeta.spec", it 
+should create the rpm in RPMS/noarch.
 
 
-Useful Tidbit 2.
+'''Useful Tidbit 2'''
 
 The RedHat "createrepo" program does the work of scanning a directory
 structure and building a list that programs like yum can access.  It
@@ -283,7 +301,7 @@ create subdirectories in order to keep programs tidy.  I also have
 some scripts that can scan through a directory structure and spot
 "old" versions of packages, I'll try to remember to post them here.
 
-Useful Tidbit 3. RPM tricks I need to try or ask about
+'''Useful Tidbit 3: '''  RPM tricks I need to try or ask about
 
 It seems like an "obvious" thing to erase an outmoded rpm package from
 /state/partition1/rocks/install/rolls, but I have not been brave
@@ -294,10 +312,12 @@ packages and placing them into the install/rolls folder hierarchy, but
 I don't know if it would work. It would work as far as createrepo is
 concerned, but it might not work with the torrent framework.
 
-Useful Tidbit 4. Make a new roll with the new rpms.
+'''Useful Tidbit 4:''' Make a new roll with the new rpms.
 
 One can wrap those additional RPMS into a Roll for the Rocks
-Reinstall, as described in this Wiki, including the following section called "After installing the frontend, how do I add additional packages or RPM's manually?" and the entry [[roll-kernel-upgrade | Upgrade kernel in kernel roll]]
+Reinstall, as described in this Wiki, including the following section 
+called "After installing the frontend, how do I add additional packages or RPM's 
+manually?" and the entry [[roll-kernel-upgrade | Upgrade kernel in kernel roll]]
  
 In that writeup, the focus is on the kernel rpm, but there is no
 reason the same idea cannot be used for other rpms as well.  There are
@@ -309,7 +329,7 @@ an RPM in
 and then, instead of installing with "rpm -Uvh kernel*.rpm" on the
 head node, the rocks create distro is run.
 
-Useful Tidbit 4.
+'''Useful Tidbit 5'''
 
 Don't add repositories to your yum configuration. I've only been
 running Rocks for 6 weeks, and in the email list the usage of untested
@@ -325,7 +345,12 @@ the methods described above.
 If you choose to ignore this advice, well, do so at your own peril.  
 In my experience, the only third party repository that is fairly dependable is EPEL, 
 which aims to provide packages that ARE NOT provided by Centos or RedHat. EPEL does not
-try to provide updates for Centos packages.  Other repositories, such as rpmforge or rpmfusion, may carry updates for Centos packages that cause breakage in other packages.  These bugs are notoriously difficult to track down.  I recently spent several days trying to debug random crashes in a Centos 5.4 workstation that resulted from upgrading gtk+ from one of those repositories.  The RPM system is pretty good at protecting you from these mistakes, but it is not perfect. 
+try to provide updates for Centos packages.  Other repositories, such as 
+rpmforge or rpmfusion, may carry updates for Centos packages that cause 
+breakage in other packages.  These bugs are notoriously difficult to track down.  I 
+recently spent several days trying to debug random crashes in a Centos 5.4 workstation 
+that resulted from upgrading gtk+ from one of those repositories.  The RPM system is 
+pretty good at protecting you from these mistakes, but it is not perfect. 
 
 Paul Johnson <pauljohn@ku.edu> 2010-01-03
 
@@ -339,6 +364,7 @@ user: admin
 password: your root password for the cluster
 </pre>
 ====Q: I've noticed that the cluster can give status updates through RSS. How do I access these?====
-A: The cluster RSS feed is not yet integrated into the main wordpress page. To access it, point your browser to <tt><nowiki>http://your.cluster/rss/ganglia</nowiki></tt>
+A: The cluster RSS feed is not yet integrated into the main wordpress page. 
+To access it, point your browser to <tt><nowiki>http://your.cluster/rss/ganglia</nowiki></tt>
 
 [[category:Cluster setup]]
