@@ -1,3 +1,5 @@
+[Home](Home)
+
 ### General Information
 
 - [Version history](version-history)
