@@ -156,7 +156,7 @@ If the administrator adds the option
 in /etc/yum.conf, then all downloaded rpms will be saved.  
 This can be useful for record keeping or testing of packages.
 
-Paul Johnson <pauljohn@ku.edu> 2010-01-03
+Paul Johnson pauljohn@ku.edu 2010-01-03
 
 ====Q: How can I install new/updated RPM packages in all nodes?====
 
@@ -283,7 +283,7 @@ which is to require other packages.
  This may be the smallest valid spec file
  %files
  %changelog
- * Tue Jan 03 2010 Paul Johnson <pauljohn32@gmail.com> - 1.0
+ * Tue Jan 03 2010 Paul Johnson pauljohn32@gmail.com - 1.0
  - Initial version
 
 Supposing you have the rpmbuild package installed and you have created the 
@@ -323,9 +323,9 @@ In that writeup, the focus is on the kernel rpm, but there is no
 reason the same idea cannot be used for other rpms as well.  There are
 the first 2 steps at the beginning which put a new updated version of
 an RPM in
-
-  /export/rocks/install/contrib/5.1/<arch>/RPMS/
-
+ 
+   /export/rocks/install/contrib/5.1/arch/RPMS/
+ 
 and then, instead of installing with "rpm -Uvh kernel*.rpm" on the
 head node, the rocks create distro is run.
 
@@ -352,7 +352,7 @@ recently spent several days trying to debug random crashes in a Centos 5.4 works
 that resulted from upgrading gtk+ from one of those repositories.  The RPM system is 
 pretty good at protecting you from these mistakes, but it is not perfect. 
 
-Paul Johnson <pauljohn@ku.edu> 2010-01-03
+Paul Johnson pauljohn@ku.edu 2010-01-03
 
 ===Accessing the cluster through the web===
 ====Q: How do I access the frontend using FTP?====
