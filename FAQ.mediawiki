@@ -2,25 +2,25 @@ These questions and answers have been culled from some the Rocks [https://lists.
 
 To search the mailing list, try this [http://www.rocksclusters.org/wordpress/?page_id=6 link]
 
-==Installation==
+===Installation===
 
-===Q: How do I burn a CD or DVD with an ISO image on Windows?===
+====Q: How do I burn a CD or DVD with an ISO image on Windows?====
 You can use [http://infrarecorder.sourceforge.net/ InfraRecorder] (open source) or [http://www.vso-software.fr/products/copytodvd/copytodvd.php CopyToDVD] from VSO Software.
 [https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2006-March/017419.html] Sometimes you must burn the CD or DVD at 4x or 8x speed. [https://lists.sdsc.edu/pipermail/npaci-rocks-discussion/2003-September/003087.html]
 
-===Q: Which linux distributions are compatible with Rocks 6.1.1?===
+====Q: Which linux distributions are compatible with Rocks 6.1.1?====
 A: RPMS from CentOS 6.5 are compatible.  Here is a mirror with RPMS for various architectures:  [http://mirror.stanford.edu/pub/mirrors/centos/6.5/os/x86_64/]
 
-===Q: How do I work around frontend installation problems?===
+====Q: How do I work around frontend installation problems?====
 A: A common workaround for problems with the frontend installer is to type <code>frontend mem=1024M</code> at the boot prompt. This helps the frontend installer work correctly on frontends that have several gigabytes of RAM. Another common source of problems is a corrupted CD or DVD, so be sure to verify the checksums and burn at a slow speed.  You may also want to specify networking parameters as
 <code>build ip=<ip addr> netmask=<netmask> gw=<gateway> dns=8.8.8.8  ks-device=<mac of public></code>
 
-===Q: Why isn't <code>insert-ethers</code> working?===
+====Q: Why isn't <code>insert-ethers</code> working?====
 A:  The <code>insert-ethers</code> program parses the /var/log/messages and /var/log/httpd/ssl_access_log files.  Specifically, it looks for DHCPDISCOVER entries in the former.  If <code>insert-ethers</code> is started after the compute node sends DHCP requests, it is possible that it will miss the DHCPDISCOVER entries, since syslog will report "last message repeated N times" instead.  If you see this message, try bouncing syslogd:
 <pre>service syslog restart</pre>
 
-==Configuration==
-===Q: Is there a guide for configuring extend-compute.xml file to customize the compute nodes?===
+===Configuration===
+====Q: Is there a guide for configuring extend-compute.xml file to customize the compute nodes?====
 A: Depending on your version of Rocks: 
 * [http://www.rocksclusters.org/roll-documentation/base/5.4.3/customization-adding-packages.html Rocks 5.4.3]
 * [http://central6.rocksclusters.org/roll-documentation/base/6.1.1/ Rocks 6.1.1]
@@ -83,14 +83,14 @@ fi <!-- Done with nas-0-0 -->
 </pre>
 
 
-===Q: Why is there a 5 second delay when I ssh to compute nodes? ===
+====Q: Why is there a 5 second delay when I ssh to compute nodes? ====
 A: Often this has to do with X11 forwarding.  Try:
 <pre># ssh -x compute-0-0</pre>
 If that is faster, you can set "ForwardX11 no" /etc/ssh/ssh_config.  
 
 Alternately, you can try adding "ForwardX11Trusted yes" to /etc/ssh/ssh_config (in addition enabling "ForwardX11").
 
-===Q: Why do I always get a password prompt when launching a job or logging into the compute node?===
+====Q: Why do I always get a password prompt when launching a job or logging into the compute node?====
 A: This is because rocks currently doesn't yet add the user's public key as an authorized key on each compute node automatically, or it may be a problem with the mounting of the /export/home file system on the compute nodes. Below is quoted from a post by G. Bruno:
 
 as a normal user try:
@@ -121,8 +121,8 @@ then, as a normal user try:
     $ ssh-add
     $ cluster-fork hostname
 
-==Administration==
-===Q: Do you have tips for interacting with the RPM framework?===
+===Administration===
+====Q: Do you have tips for interacting with the RPM framework?====
 A. Yes!
 
  rpm -qa   ## lists all currently installed packages
@@ -148,7 +148,7 @@ in /etc/yum.conf, then all downloaded rpms will be saved.  This can be useful fo
 
 Paul Johnson <pauljohn@ku.edu> 2010-01-03
 
-===Q: How can I install new/updated RPM packages in all nodes?===
+====Q: How can I install new/updated RPM packages in all nodes?====
 
 I will keep accumulating information and add it here when its ready.  I've run this by the Rocks email list for suggestions once.  The only weakness that I cannot fix is that my comments are confined to my experience with Rocks 5.2 and 5.3, and so I do not address the needs of people who are running previous or future versions.
 
@@ -299,7 +299,7 @@ Useful Tidbit 4. Make a new roll with the new rpms.
 One can wrap those additional RPMS into a Roll for the Rocks
 Reinstall, as described in this Wiki, including the following section called "After installing the frontend, how do I add additional packages or RPM's manually?" and the entry on upgrading a kernel:
 
-[[Upgrade_Kernel_in_Kernel_Roll]]
+[[roll-kernel-upgrade]]
  
 In that writeup, the focus is on the kernel rpm, but there is no
 reason the same idea cannot be used for other rpms as well.  There are
@@ -331,16 +331,16 @@ try to provide updates for Centos packages.  Other repositories, such as rpmforg
 
 Paul Johnson <pauljohn@ku.edu> 2010-01-03
 
-==Accessing the cluster through the web==
-===Q: How do I access the frontend using FTP?===
+===Accessing the cluster through the web===
+====Q: How do I access the frontend using FTP?====
 A: Use the SFTP protocol on port 22 for secure FTP.
-===Q: How do I login to Wordpress to reconfigure it?===
+====Q: How do I login to Wordpress to reconfigure it?====
 A: Use the following login:
 <pre>
 user: admin
 password: your root password for the cluster
 </pre>
-===Q: I've noticed that the cluster can give status updates through RSS. How do I access these?===
+====Q: I've noticed that the cluster can give status updates through RSS. How do I access these?====
 A: The cluster RSS feed is not yet integrated into the main wordpress page. To access it, point your browser to <tt><nowiki>http://your.cluster/rss/ganglia</nowiki></tt>
 
 [[category:Cluster setup]]
