@@ -119,7 +119,6 @@ For example, if you want to add it to the default <code>all.q</code> queue:
 
  # qconf -sq all.q
 
-
 7. Change the <code>execd_params</code> line of the global SGE configuration
 so that commands like <code>qdel</code> can properly kill off spawned
 processes:
@@ -199,7 +198,7 @@ This bug was corrected in January 2010:
 http://marc.info/?l=npaci-rocks-discussion&m=126411729709528
 
 
-=== Distribute <code>mpich2_mpd</code> to All Compute Nodes ===
+=== Distribute mpich2_mpd to All Compute Nodes ===
 
 10. With the above done, the one important thing not mentioned in Reuti's
 HOWTO for getting it to work in Rocks is to copy the now-customized contents
@@ -220,7 +219,7 @@ easier to install using the normal Rocks node building processes.
 
 '''TBD'''
 
-=== Test the <code>mpich2_mpd</code> PE ===
+=== Test the mpich2_mpd PE ===
 
 11. As a regular user, create a valid <code>$HOME/.mpd.conf</code> file if you
 don't already have one:
@@ -340,11 +339,9 @@ queue's error state:
  frontend# qdel JOBID#
  frontend# qmod -cq all.q
 
-* NOTE:  According to
-* "http://trac.mcs.anl.gov/projects/mpich2/milestone/mpich2-1.3", the upcoming
-* MPICH2 1.3 version will use a different default MPI process manager
-* (<code>hydra</code> instead of <code>mpd</code>) and is planned to include
-* better support for tight integration with SGE, which I assume some future
-* version of Rocks will take advantage of. 
+<b>NOTE:</b>  According to "http://trac.mcs.anl.gov/projects/mpich2/milestone/mpich2-1.3", the upcoming MPICH2 1.3 version will use a different default MPI process manager
+(<code>hydra</code> instead of <code>mpd</code>) and is planned to include
+better support for tight integration with SGE, which I assume some future
+version of Rocks will take advantage of. 
 
 
