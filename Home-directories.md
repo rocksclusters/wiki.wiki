@@ -1,4 +1,4 @@
-## Default home directory creation process
+### Default home directory creation process
 
 Normal home directories in rocks work like this:
 * `/usr/sbin/useradd` creates the home directory in `/export/home/$USER` (based on the settings in /etc/default/useradd)
@@ -15,9 +15,9 @@ a `ls /home` as that only accesses the /home directory itself, not its contents.
 you must `ls /home/username`.
 
 
-## Changing the default
+### Changing the default
 
-### Placing user home directories on an external NAS (Rocks 5.4 or greater)
+#### Placing user home directories on an external NAS (Rocks 5.4 or greater)
 
 If you want to place all your home directory on an external NAS you can do the following:
 
@@ -30,17 +30,19 @@ If you want to place all your home directory on an external NAS you can do the f
 every time a new user is added and the rocks sync users command is run. Since Rocks 6.0 you
 can use the *Info_HomeDirOptions* to set the mount options.
 
-
-### Relocate user home directories
+#### Relocate user home directories
 
 Here's an overview of what to do to move a user's home directory:
 * Relocate the user's actual directory (using tar, cpio, rsync, mv, or whatever) to the new location if it isn't already there.
 * edit /etc/auto.home to point to that new location
 * update 411: (cd /var/411; make)
 
-If for some reason it is desirable to have home directories on multiple servers, all that is necessary is to make sure all the nodes in the cluster can mount the directories from the servers (i.e., they are exported correctly), and then edit /etc/auto.home to reflect the real location of each home directory.
+If for some reason it is desirable to have home directories on multiple servers, 
+all that is necessary is to make sure all the nodes in the cluster can mount the 
+directories from the servers (i.e., they are exported correctly), and then
+edit `/etc/auto.home` to reflect the real location of each home directory.
 
-## Removing Users
+#### Removing Users
 the command `rocks sync users` will update `/etc/auto.home` for existing users.
 When you delete a user, you will need to explicitly remove the user's home area map from auto.home.  
 One procedure for doing this is:
