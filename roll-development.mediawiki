@@ -1,4 +1,5 @@
-Note: nearly all of these tips have been added to the "rocks" command.  This page needs updates.
+=== Overview ===
+Note: nearly all of these tips have been added to the "rocks" command. 
 
 Check the [http://www.rocksclusters.org/roll-documentation/developers-guide/5.4.3/internals-roll-env.html latest Roll Developer's Guide] for details.
 
