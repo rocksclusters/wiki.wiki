@@ -1,6 +1,4 @@
-ior_mpiio
-
-== Initial steps ==
+==== Initial steps ====
 Create directory structure in the shared applications mount point:
 
  # cd /share/apps
@@ -8,12 +6,12 @@ Create directory structure in the shared applications mount point:
  # mkdir benchmarks/mpi-io
  # cd benchmarks/mpi-io
 
-== Get the source: ==
+==== Get the source: ====
 
  # wget ftp://ftp.llnl.gov/pub/siop/ior/IOR-2.9.4.tar.gz
  # tar -zxvf IOR-2.9.4.tar.gz
 
-== Build the application: ==
+==== Build the application: ====
 
  # cd IOR-2.9.4/src/C
 
@@ -36,10 +34,10 @@ Make the executable:
  # make mpiio
  # cp IOR ../../../
 
-== Running ior_mpiio ==
+==== Running ior_mpiio ====
 
- There is an online README for ior_mpiio available here:
- http://www.llnl.gov/asci/purple/benchmarks/limited/ior/ior.mpiio.readme.bm.html
+There is an online README for ior_mpiio available here:
+http://www.llnl.gov/asci/purple/benchmarks/limited/ior/ior.mpiio.readme.bm.html
 
 Now we've built ior_mpiio. There are many ways to run it, I'll show how to use
 it with an interactive PBS session and also a PBS script.
@@ -49,35 +47,26 @@ First, running in an interactive PBS session:
 Prepare an output directory to write data at the location where you want to
 test performance. I'll assume you have all directories on the master node, and
 want to write output files in the home directory.
- 
+<pre>
  $ su - user
  $ mkdir output_files
-
+</pre>
 Start the Interactive session:
-
+<pre>
  $ qsub -I -lnodes=[n]:ppn=[p]
- 
  $ mpiexec /share/apps/benchmarks/mpi-io/IOR -a MPIIO -t 4M -b 4G -v -v
-
+</pre>
 
 Using a PBS Script:
-
- #!/bin/bash
-                                                                                                  
- #PBS -N IOR
-                                                                                                  
- #PBS -e IOR.err
-                                                                                                  
- #PBS -o IOR.out
-                                                                                                  
- #PBS -m aeb
-                                                                                                  
- #PBS -M user
-                                                                                                  
- #PBS -l nodes=[n]:ppn=[p]
-                                                                                                   
- #PBS -l walltime=30:00:00
-                                                                                                  
+<pre>
+ #!/bin/bash                                                                                                
+ #PBS -N IOR                                                                                                  
+ #PBS -e IOR.err                                                                                                  
+ #PBS -o IOR.out                                                                                                  
+ #PBS -m aeb                                                                                                  
+ #PBS -M user                                                                                                 
+ #PBS -l nodes=[n]:ppn=[p]                                                                                                   
+ #PBS -l walltime=30:00:00                                                                                                  
  PBS_O_WORKDIR='/home/user/output_files'
  export PBS_O_WORKDIR
                                                                                                   
@@ -96,8 +85,7 @@ Using a PBS Script:
  cmd="mpiexec /share/apps/benchmarks/mpi-io/IOR -a MPIIO -t 4M -b 4G -v -v"
  echo "running bounce with: $cmd in directory "`pwd`
  $cmd >& $PBS_O_WORKDIR/log.IOR.$PBS_JOBID
-
-== Viewing output ==
+</pre>
 
 [[Category:Benchmarks]]
 
