@@ -19,6 +19,7 @@
 
 - [Sun Gridengine](sun-gridengine)
 - [Sun Gridengine Problems](sun-gridengine-problems)
+- [Tight MPICH2 integration](sge-tight-mpich2-integration)
 
 ### Benchmarks 
 
