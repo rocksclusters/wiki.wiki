@@ -15,6 +15,10 @@
 - [Roll development](roll-development)
 - [Upgrade kernel in kernel roll](roll-kernel-upgrade)
 
+### HOW-TOs
+
+- [Run Jobs on Frontend](frontend-run-jobs)
+
 ### SGE 
 
 - [Sun Gridengine](sun-gridengine)
