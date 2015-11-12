@@ -13,10 +13,11 @@ This is the new Wiki of the [Rocks Cluster Toolkit](http://www.rocksclusters.org
 
 #### HOWTOs
 - [Configuring Windows AD authentication](howtos-windows-AD-authentication)
-- [Install OFED](howtos-install-OFED-1.5.x)
+- [Install OFED 1.5.x](howtos-install-OFED-1.5.x)
 - [Install RHEL6 kernel for AMD Inerlagos](howtos-install-RHEL6-interlagos-support)
 - [Setup Rocks in VMware Fusion](howtos-rocks-vmware-fusion)
 - [Setup Rocks in VirtualBox](howtos-rocks-virtualbox)
+- [Run Jobs on Frontend](howtos-frontend-run-jobs)
 
 #### Troubleshooting
 - [Quick and dirty initrd kernel replacement](initrd-kernel-replacement)
