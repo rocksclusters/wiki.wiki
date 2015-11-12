@@ -15,9 +15,9 @@
 - [Roll development](roll-development)
 - [Upgrade kernel in kernel roll](roll-kernel-upgrade)
 
-### HOW-TOs
+### HOWTOs
 
-- [Run Jobs on Frontend](frontend-run-jobs)
+- [Run Jobs on Frontend](howtos-frontend-run-jobs)
 
 ### SGE 
 
