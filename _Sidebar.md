@@ -17,6 +17,11 @@
 
 ### HOWTOs
 
+- [Windows AD Authentication](howtos-windows-AD-authentication)
+- [Install OFED 1.5.x](howtos-install-OFED-1.5.x)
+- [Install RHEL6 Interlagos Support](howtos-install-RHEL6-interlagos-support)
+- [Setup Rocks in VirtualBox](howtos-rocks-virtualbox)
+- [Setup Rocks in VMware Fusion](howtos-rocks-vmware-fusion)
 - [Run Jobs on Frontend](howtos-frontend-run-jobs)
 
 ### SGE 
