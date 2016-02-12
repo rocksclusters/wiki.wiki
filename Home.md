@@ -18,6 +18,6 @@ This is the new Wiki of the [Rocks Cluster Toolkit](http://www.rocksclusters.org
 - [Setup Rocks in VMware Fusion](howtos-rocks-vmware-fusion)
 - [Setup Rocks in VirtualBox](howtos-rocks-virtualbox)
 - [Run Jobs on Frontend](howtos-frontend-run-jobs)
-
+- [Show IB traffic on Gangli](Infiniband-on-Ganglia)
 #### Troubleshooting
 - [Quick and dirty initrd kernel replacement](initrd-kernel-replacement)
