@@ -27,8 +27,7 @@ remove the modules from the previous kernel
 copy modules from a newer kernel already installed on the system
    cp -R /lib/modules/2.6.32-431.el6.x86_64 modules/
 repack the initrd
-  find . | sudo cpio --create --format='newc' | lzma -9 >
-../initrd.img-2.6.32-431.el6.x86_64
+  find . | sudo cpio --create --format='newc' | lzma -9 > ../initrd.img-2.6.32-431.el6.x86_64
   cd ..
 ===Install the new kernel and initrd for pxeboot===
  cp initrd.img-2.6.32-431.el6.x86_64 /boot/vmlinuz-2.6.32-431.el6.x86_64 /tftpboot/pxelinux/
