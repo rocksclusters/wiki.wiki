@@ -38,7 +38,7 @@ examine the existing install bootactions
  rocks list bootaction | grep ^install
 add a new bootaction (note: use options from above but replace kernel,
 ramdisk, and ramdisk_size)
- rocks add bootaction action=install-431 kernel='''vmlinuz-2.6.32-431.el6.x86_64''' ramdisk='''initrd.img-2.6.32-431.el6.x86_64'''  "args=ks ramdisk_size='''170000''' lang= devfs=nomount pxe kssendmac selinux=0 noipv6 ksdevice=bootif"
+ rocks add bootaction action=install-431 kernel=vmlinuz-2.6.32-431.el6.x86_64 ramdisk=initrd.img-2.6.32-431.el6.x86_64  "args=ks ramdisk_size=170000 lang= devfs=nomount pxe kssendmac selinux=0 noipv6 ksdevice=bootif"
 set a node to use the new kernel at install pxeboot (for example, or replace
 the default install action)
   rocks set host installaction action=install-431 compute-0-0
@@ -51,5 +51,5 @@ Alternately, add
  unsupported_hardware
 to the kickstart file.  Apparently this fix is for CentOS 6.4, so you would
 need at least Rocks 6.1.1 for it to work.
-Possibly, also, a newer kernel may not have this issue.
+Possibly, also, a newer kernel may not have this issue. For example kernel 2.6.32-573 includes support for Broadwell EP (E5-26XX v4).
 
