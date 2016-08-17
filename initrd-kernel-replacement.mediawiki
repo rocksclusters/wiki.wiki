@@ -3,11 +3,8 @@ other drivers required to successfully install may be missing.
 
 The following solutions are available to fix this:
 # Upgrade to a newer release of CentOS
-# Rebuild the kernel roll from rocks source and a sufficently up to date linux
-# kernel source tarball
-#  If you have a working kernel (via yum or otherwise) that supports the
-#  hardware, you can inject it into the initrd disk with the following quick
-#  and dirty procedure
+# Rebuild the kernel roll from rocks source and a sufficently up to date linux kernel source tarball
+#  If you have a working kernel (via yum or otherwise) that supports the hardware, you can inject it into the initrd disk with the following quick and dirty procedure
 
 It would be interesting to add a rocks command to do this procedure.
 
