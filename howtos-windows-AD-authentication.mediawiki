@@ -293,4 +293,5 @@ service winbind restart
 Log in to the box (via SSH/XWindows) and test authentication. It's probably a good idea to test obtaining a Kerberos ticket by using 'kinit' followed by a domain username. If a ticket can be obtained, destroy it with kdestroy and then proceed to attempt login via SSH.
 
 7. Comments
+
 We tried the setup with a current Rocks 7 base and in general, the setup worked. The main issues were that we also had to adapt the /etc/pam.d/password-auth fiel accordingly. One remaining problem is that with the current setup in smb.conf (template homedir = /export/home/%U) we get error messages when logging in to Compute nodes (cannot create dir in /export/home/<user>). So we changed the template homedir to /home/%U but then the mkhomedir doesn't work anymore.
